@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuerza Centrífuga - Usos Reales en Dinámica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🌀 Fuerza Centrífuga en la Vida Real</h1>
+        <p class="subtitle">Explorando las aplicaciones prácticas de la dinámica rotacional</p>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="intro">Introducción</button>
+        <button class="tab-btn" data-tab="lavadora">Lavadora</button>
+        <button class="tab-btn" data-tab="centrifuga">Centrifugadora</button>
+        <button class="tab-btn" data-tab="carretera">Curvas en Carretera</button>
+        <button class="tab-btn" data-tab="satelite">Satélites</button>
+        <button class="tab-btn" data-tab="calculadora">Calculadora</button>
+    </nav>
+
+    <main class="container">
+        <!-- Sección Introducción -->
+        <section id="intro" class="tab-content active">
+            <div class="content-card">
+                <h2>¿Qué es la Fuerza Centrífuga?</h2>
+                <p>La <strong>fuerza centrífuga</strong> es una fuerza ficticia o aparente que aparece cuando observamos un sistema desde un marco de referencia rotatorio. En el marco inercial, es la inercia del objeto la que tiende a mantenerlo en movimiento rectilíneo.</p>
+                
+                <div class="formula-box">
+                    <h3>Fórmula Fundamental:</h3>
+                    <p class="formula">F<sub>c</sub> = m × ω² × r</p>
+                    <p class="formula-alt">F<sub>c</sub> = m × v² / r</p>
+                    <ul class="formula-description">
+                        <li><strong>F<sub>c</sub></strong>: Fuerza centrífuga (N)</li>
+                        <li><strong>m</strong>: Masa del objeto (kg)</li>
+                        <li><strong>ω</strong>: Velocidad angular (rad/s)</li>
+                        <li><strong>v</strong>: Velocidad tangencial (m/s)</li>
+                        <li><strong>r</strong>: Radio de la trayectoria circular (m)</li>
+                    </ul>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="icon">🔄</div>
+                        <h3>Marco de Referencia</h3>
+                        <p>La fuerza centrífuga solo existe en un marco rotatorio, no inercial.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">⚡</div>
+                        <h3>Aplicaciones</h3>
+                        <p>Se utiliza en lavadoras, centrifugadoras, y análisis de movimiento circular.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="icon">🎯</div>
+                        <h3>Equilibrio</h3>
+                        <p>Balancea la fuerza centrípeta en sistemas rotatorios.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Lavadora -->
+        <section id="lavadora" class="tab-content">
+            <div class="content-card">
+                <h2>🧺 Lavadora - Centrifugado</h2>
+                <p>Durante el ciclo de centrifugado, la lavadora gira a alta velocidad. La fuerza centrífuga empuja el agua hacia las paredes del tambor y a través de los agujeros, secando la ropa.</p>
+                
+                <div class="simulation-container">
+                    <canvas id="lavadoraCanvas" width="400" height="400"></canvas>
+                    <div class="controls">
+                        <label>
+                            Velocidad Angular (RPM):
+                            <input type="range" id="lavadoraSpeed" min="100" max="1400" value="800" step="100">
+                            <span id="lavadoraSpeedValue">800</span> RPM
+                        </label>
+                        <button id="lavadoraStart" class="btn-primary">Iniciar</button>
+                        <button id="lavadoraStop" class="btn-secondary">Detener</button>
+                    </div>
+                </div>
+
+                <div class="data-display">
+                    <h3>Datos del Sistema:</h3>
+                    <p>Radio del tambor: <span id="lavadoraRadius">0.25</span> m</p>
+                    <p>Velocidad angular: <span id="lavadoraOmega">83.78</span> rad/s</p>
+                    <p>Aceleración centrífuga: <span id="lavadoraAcel">1755</span> m/s² (<span id="lavadoraG">179</span>g)</p>
+                </div>
+
+                <div class="explanation">
+                    <h3>💡 Explicación Física:</h3>
+                    <p>Cuando el tambor gira, la ropa experimenta una aceleración centrífuga hacia afuera. El agua, al ser menos viscosa que la tela, es expulsada más fácilmente a través de los agujeros del tambor. A 1400 RPM, la aceleración puede alcanzar más de 200g (200 veces la gravedad terrestre).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Centrifugadora -->
+        <section id="centrifuga" class="tab-content">
+            <div class="content-card">
+                <h2>🔬 Centrifugadora de Laboratorio</h2>
+                <p>Las centrifugadoras separan componentes de diferentes densidades en una mezcla (como sangre) mediante rotación a alta velocidad.</p>
+                
+                <div class="simulation-container">
+                    <canvas id="centrifugaCanvas" width="400" height="400"></canvas>
+                    <div class="controls">
+                        <label>
+                            Velocidad (RPM):
+                            <input type="range" id="centrifugaSpeed" min="1000" max="10000" value="3000" step="500">
+                            <span id="centrifugaSpeedValue">3000</span> RPM
+                        </label>
+                        <button id="centrifugaStart" class="btn-primary">Centrifugar</button>
+                        <button id="centrifugaReset" class="btn-secondary">Resetear</button>
+                    </div>
+                </div>
+
+                <div class="data-display">
+                    <h3>Parámetros:</h3>
+                    <p>Radio: <span id="centrifugaRadius">0.15</span> m</p>
+                    <p>Velocidad angular: <span id="centrifugaOmega">314.16</span> rad/s</p>
+                    <p>Fuerza relativa: <span id="centrifugaRCF">1507</span> × g</p>
+                    <p>Tiempo de separación: <span id="separationTime">0</span> s</p>
+                </div>
+
+                <div class="explanation">
+                    <h3>💡 Aplicación Médica:</h3>
+                    <p>En el análisis de sangre, la centrifugación separa los glóbulos rojos (más densos) del plasma (menos denso). Las partículas más pesadas se acumulan en el fondo del tubo debido a la mayor fuerza centrífuga que experimentan. La Fuerza Centrífuga Relativa (RCF) se mide en múltiplos de g.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Curvas en Carretera -->
+        <section id="carretera" class="tab-content">
+            <div class="content-card">
+                <h2>🚗 Curvas Peraltadas en Carreteras</h2>
+                <p>Las curvas en autopistas están inclinadas (peralte) para compensar la fuerza centrífuga que sienten los vehículos al girar.</p>
+                
+                <div class="simulation-container">
+                    <canvas id="carreteraCanvas" width="600" height="400"></canvas>
+                    <div class="controls">
+                        <label>
+                            Velocidad (km/h):
+                            <input type="range" id="carSpeed" min="30" max="120" value="80" step="10">
+                            <span id="carSpeedValue">80</span> km/h
+                        </label>
+                        <label>
+                            Radio de curva (m):
+                            <input type="range" id="curveRadius" min="50" max="300" value="100" step="10">
+                            <span id="curveRadiusValue">100</span> m
+                        </label>
+                        <label>
+                            Ángulo de peralte (°):
+                            <input type="range" id="bankAngle" min="0" max="20" value="10" step="1">
+                            <span id="bankAngleValue">10</span>°
+                        </label>
+                    </div>
+                </div>
+
+                <div class="data-display">
+                    <h3>Análisis de Fuerzas:</h3>
+                    <p>Fuerza centrífuga: <span id="carFc">4938</span> N</p>
+                    <p>Componente compensada por peralte: <span id="carCompensated">870</span> N</p>
+                    <p>Fricción necesaria: <span id="carFriction">4068</span> N</p>
+                    <p>Estado: <span id="carStatus" class="status-safe">✓ Seguro</span></p>
+                </div>
+
+                <div class="explanation">
+                    <h3>💡 Ingeniería Vial:</h3>
+                    <p>El peralte óptimo se calcula con: <strong>tan(θ) = v²/(r×g)</strong>. Un peralte adecuado reduce la dependencia de la fricción de los neumáticos, haciendo las curvas más seguras, especialmente en condiciones de lluvia o hielo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Satélites -->
+        <section id="satelite" class="tab-content">
+            <div class="content-card">
+                <h2>🛰️ Satélites en Órbita</h2>
+                <p>Los satélites permanecen en órbita porque la fuerza centrífuga (en su marco de referencia) equilibra la atracción gravitacional.</p>
+                
+                <div class="simulation-container">
+                    <canvas id="sateliteCanvas" width="500" height="500"></canvas>
+                    <div class="controls">
+                        <label>
+                            Altura de órbita (km):
+                            <input type="range" id="orbitHeight" min="200" max="35786" value="400" step="100">
+                            <span id="orbitHeightValue">400</span> km
+                        </label>
+                        <div class="preset-orbits">
+                            <button class="btn-small" data-orbit="400">ISS (400 km)</button>
+                            <button class="btn-small" data-orbit="20200">GPS (20,200 km)</button>
+                            <button class="btn-small" data-orbit="35786">GEO (35,786 km)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-display">
+                    <h3>Parámetros Orbitales:</h3>
+                    <p>Radio orbital: <span id="orbitalRadius">6771</span> km</p>
+                    <p>Velocidad orbital: <span id="orbitalSpeed">7.67</span> km/s</p>
+                    <p>Período orbital: <span id="orbitalPeriod">92.7</span> min</p>
+                    <p>Aceleración centrífuga: <span id="orbitalAcel">8.69</span> m/s²</p>
+                </div>
+
+                <div class="explanation">
+                    <h3>💡 Equilibrio Orbital:</h3>
+                    <p>Para que un satélite permanezca en órbita circular: <strong>m×v²/r = G×M×m/r²</strong>, donde la fuerza centrípeta (gravedad) mantiene al satélite en su trayectoria circular. En el marco de referencia del satélite, experimenta "ingravidez" porque la fuerza centrífuga equilibra la gravedad.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Calculadora -->
+        <section id="calculadora" class="tab-content">
+            <div class="content-card">
+                <h2>🧮 Calculadora de Fuerza Centrífuga</h2>
+                
+                <div class="calculator">
+                    <div class="calc-input-group">
+                        <h3>Datos de Entrada:</h3>
+                        <label>
+                            Masa (kg):
+                            <input type="number" id="calcMass" value="1" step="0.1" min="0.01">
+                        </label>
+                        <label>
+                            Radio (m):
+                            <input type="number" id="calcRadius" value="1" step="0.1" min="0.01">
+                        </label>
+                        
+                        <div class="calc-method">
+                            <h4>Método de cálculo:</h4>
+                            <label>
+                                <input type="radio" name="calcMethod" value="velocity" checked>
+                                Velocidad Tangencial (m/s):
+                                <input type="number" id="calcVelocity" value="10" step="0.1">
+                            </label>
+                            <label>
+                                <input type="radio" name="calcMethod" value="angular">
+                                Velocidad Angular (rad/s):
+                                <input type="number" id="calcAngular" value="10" step="0.1">
+                            </label>
+                            <label>
+                                <input type="radio" name="calcMethod" value="rpm">
+                                RPM (revoluciones/min):
+                                <input type="number" id="calcRPM" value="100" step="1">
+                            </label>
+                        </div>
+                        
+                        <button id="calcButton" class="btn-primary">Calcular</button>
+                    </div>
+
+                    <div class="calc-results">
+                        <h3>Resultados:</h3>
+                        <div class="result-item">
+                            <span class="result-label">Fuerza Centrífuga:</span>
+                            <span class="result-value" id="resultForce">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Aceleración Centrífuga:</span>
+                            <span class="result-value" id="resultAccel">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">En términos de g:</span>
+                            <span class="result-value" id="resultG">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Velocidad Tangencial:</span>
+                            <span class="result-value" id="resultVel">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Velocidad Angular:</span>
+                            <span class="result-value" id="resultOmega">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">RPM:</span>
+                            <span class="result-value" id="resultRPM">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Período:</span>
+                            <span class="result-value" id="resultPeriod">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 - Aplicación Educativa de Física - Dinámica Rotacional</p>
+        <p>Desarrollado para el estudio de la fuerza centrífuga y sus aplicaciones reales</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
